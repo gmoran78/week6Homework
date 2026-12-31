@@ -1,0 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Parcel 1 loads v8-compile-cache, which crashes on current Node versions with
+  # "Cannot use import statement outside a module" while minifying.
+  # This can be removed after upgrading to Parcel 2.
+  DISABLE_V8_COMPILE_CACHE = "1"
